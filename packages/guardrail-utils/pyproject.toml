@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "guardrail-utils"
+version = "0.1.0"
+description = "Reusable AI guardrails middleware for agent, RAG, workflow, and tool-calling systems."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+test = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "PyYAML>=6.0", "build>=1.2"]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "PyYAML>=6.0", "build>=1.2"]
+
+[project.urls]
+Homepage = "https://example.com/guardrail-utils"
+Source = "https://example.com/guardrail-utils"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/guardrail_utils"]
